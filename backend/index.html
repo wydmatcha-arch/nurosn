@@ -1,0 +1,1735 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>NurOSN — Platform Persiapan OSN Matematika SMP</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    :root {
+      --bg-base: #0b0f19;
+      --bg-surface: #151b26;
+      --bg-elevated: #1c2536;
+      --accent: #00ffaa;
+      --accent-dim: rgba(0, 255, 170, 0.14);
+      --accent-hover: #00e096;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border-subtle: rgba(148, 163, 184, 0.18);
+      --danger: #fb7185;
+      --warning: #fbbf24;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --transition: all 0.2s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg-base);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar & Topbar */
+    .sidebar {
+      width: 256px;
+      background: rgba(21, 27, 38, 0.92);
+      backdrop-filter: blur(14px);
+      border-right: 1px solid var(--border-subtle);
+      padding: 20px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      z-index: 40;
+      transition: var(--transition);
+    }
+
+    .brand-box {
+      padding: 10px 12px 18px;
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 8px;
+    }
+
+    .brand-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: 0.4px;
+    }
+
+    .brand-tag {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .nav-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px solid transparent;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-btn:hover {
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.04);
+      border-color: var(--border-subtle);
+    }
+
+    .nav-btn.active {
+      background: var(--accent-dim);
+      color: var(--accent);
+      border-color: rgba(0, 255, 170, 0.35);
+    }
+
+    .main-area {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 22px;
+      background: rgba(21, 27, 38, 0.78);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .page-heading {
+      font-size: 1.08rem;
+      font-weight: 700;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pill-badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      color: var(--text-main);
+    }
+
+    .pill-pro {
+      background: var(--accent-dim);
+      color: var(--accent);
+      border-color: rgba(0, 255, 170, 0.4);
+    }
+
+    .content-container {
+      padding: 22px;
+      max-width: 1160px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    /* Cards & Controls */
+    .glass-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      transition: var(--transition);
+    }
+
+    .glass-card:hover {
+      border-color: rgba(0, 255, 170, 0.28);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .btn {
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn:hover {
+      border-color: rgba(0, 255, 170, 0.45);
+      transform: translateY(-1px);
+    }
+
+    .btn:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #06120d;
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 0.8rem;
+    }
+
+    .input,
+    select,
+    textarea {
+      width: 100%;
+      background: var(--bg-base);
+      color: var(--text-main);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.9rem;
+      transition: var(--transition);
+    }
+
+    textarea {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .filter-bar > * {
+      flex: 1 1 160px;
+    }
+
+    .stat-num {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin-top: 4px;
+    }
+
+    .muted {
+      color: var(--text-muted);
+      font-size: 0.86rem;
+    }
+
+    .mt-2 { margin-top: 8px; }
+    .mt-3 { margin-top: 12px; }
+    .mt-4 { margin-top: 16px; }
+    .mb-2 { margin-bottom: 8px; }
+    .mb-3 { margin-bottom: 12px; }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 11px 14px;
+      border-radius: 10px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      cursor: pointer;
+      transition: var(--transition);
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .option-btn:hover {
+      border-color: rgba(0, 255, 170, 0.45);
+    }
+
+    .option-btn.selected {
+      background: var(--accent-dim);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .step-box {
+      background: var(--bg-elevated);
+      border-left: 3px solid var(--accent);
+      border-radius: 10px;
+      padding: 14px;
+      margin-top: 12px;
+      white-space: pre-line;
+      font-size: 0.9rem;
+    }
+
+    /* Toast & Modal */
+    .toast-container {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 360px;
+    }
+
+    .toast-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--accent);
+      color: var(--text-main);
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    .toast-item.error {
+      border-color: var(--danger);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 15, 0.72);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 80;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      max-width: 480px;
+      width: 100%;
+      padding: 20px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--bg-elevated);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--accent);
+      transition: width 0.3s ease;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    th {
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    @media (max-width: 900px) {
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: 1fr; }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .mobile-menu-btn { display: inline-flex; }
+      .sidebar {
+        position: fixed;
+        left: -270px;
+        top: 0;
+        bottom: 0;
+        height: 100vh;
+      }
+      .sidebar.open {
+        left: 0;
+      }
+      .content-container {
+        padding: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar">
+      <div class="brand-box">
+        <div class="brand-title">NurOSN</div>
+        <div id="brandTagline" class="brand-tag">Learn Smart, Think Beyond, Achieve Excellence.</div>
+      </div>
+
+      <button class="nav-btn active" data-page="dashboard" onclick="navigateTo('dashboard')">
+        <span>Dashboard</span>
+      </button>
+      <button class="nav-btn" data-page="materi" onclick="navigateTo('materi')">
+        <span>Materi OSN</span>
+      </button>
+      <button class="nav-btn" data-page="bank-soal" onclick="navigateTo('bank-soal')">
+        <span>Bank Soal</span>
+      </button>
+      <button class="nav-btn" data-page="latihan" onclick="navigateTo('latihan')">
+        <span>Latihan & Simulasi</span>
+      </button>
+      <button class="nav-btn" data-page="trik" onclick="navigateTo('trik')">
+        <span>Trik OSN</span>
+      </button>
+      <button class="nav-btn" data-page="pro" onclick="navigateTo('pro')">
+        <span>Paket Pro</span>
+      </button>
+      <button id="navAdminBtn" class="nav-btn" data-page="admin" onclick="navigateTo('admin')" style="display:none;">
+        <span>Panel Admin</span>
+      </button>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" onclick="toggleSidebar()" aria-label="Buka Menu">Menu</button>
+          <div id="pageTitle" class="page-heading">Dashboard</div>
+        </div>
+        <div class="topbar-right">
+          <span id="userPlanPill" class="pill-badge">FREE</span>
+          <span id="userNamePill" class="pill-badge">Mode Tamu</span>
+          <button id="authActionBtn" class="btn btn-sm btn-primary" onclick="openAuthModal('login')">Masuk / Daftar</button>
+        </div>
+      </header>
+
+      <main class="content-container">
+        <div id="viewContainer"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Custom Modal -->
+  <div id="customModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div id="modalTitle" style="font-size:1.05rem;font-weight:700;">Informasi</div>
+      <div id="modalBody" class="mt-2 muted" style="color:var(--text-main);"></div>
+      <div id="modalFormArea" class="mt-3"></div>
+      <div class="modal-actions">
+        <button id="modalCancelBtn" class="btn btn-sm" onclick="closeModal()">Tutup</button>
+        <button id="modalConfirmBtn" class="btn btn-sm btn-primary" style="display:none;">Konfirmasi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Area -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script>
+    var APP_STATE = {
+      currentPage: 'dashboard',
+      user: null,
+      bootstrap: {
+        settings: {},
+        chapters: [],
+        packages: [],
+        practiceSets: []
+      },
+      dashboardData: null,
+      lessons: [],
+      selectedLessonDetail: null,
+      questions: {
+        items: [],
+        total: 0,
+        hasMore: false,
+        filters: {
+          tipe_sumber: '',
+          tahun: '',
+          tingkat: '',
+          bidang: '',
+          kesulitan: '',
+          keyword: ''
+        }
+      },
+      session: null,
+      sessionAnswers: {},
+      sessionIndex: 0,
+      sessionHintsShown: {},
+      sessionSolutionShown: {},
+      sessionTimerSec: 0,
+      sessionTimerId: null,
+      lastAttemptResult: null,
+      tricks: [],
+      adminOverview: null
+    };
+
+    function showToast(message, isError) {
+      var container = document.getElementById('toastContainer');
+      var el = document.createElement('div');
+      el.className = 'toast-item' + (isError ? ' error' : '');
+      el.textContent = String(message || '');
+      container.appendChild(el);
+      setTimeout(function() {
+        if (el && el.parentNode) {
+          el.parentNode.removeChild(el);
+        }
+      }, 3600);
+    }
+
+    function openModal(title, bodyText, formHtml, onConfirm) {
+      document.getElementById('modalTitle').textContent = String(title || 'Informasi');
+      document.getElementById('modalBody').textContent = String(bodyText || '');
+      document.getElementById('modalFormArea').innerHTML = formHtml || '';
+
+      var confirmBtn = document.getElementById('modalConfirmBtn');
+      if (typeof onConfirm === 'function') {
+        confirmBtn.style.display = 'inline-flex';
+        confirmBtn.onclick = function() {
+          onConfirm();
+        };
+      } else {
+        confirmBtn.style.display = 'none';
+        confirmBtn.onclick = null;
+      }
+
+      document.getElementById('customModal').classList.add('open');
+      typesetMath();
+    }
+
+    function closeModal() {
+      document.getElementById('customModal').classList.remove('open');
+      document.getElementById('modalFormArea').innerHTML = '';
+    }
+
+    function toggleSidebar() {
+      var sb = document.getElementById('sidebar');
+      sb.classList.toggle('open');
+    }
+
+    function typesetMath() {
+      if (window.MathJax && typeof window.MathJax.typesetPromise === 'function') {
+        window.MathJax.typesetPromise().catch(function() {});
+      }
+    }
+
+    function callServer(fnName, arg, onSuccess, onFailure) {
+      if (typeof google !== 'undefined' && google.script && google.script.run) {
+        var runner = google.script.run
+          .withSuccessHandler(function(res) {
+            if (typeof onSuccess === 'function') onSuccess(res);
+          })
+          .withFailureHandler(function(err) {
+            var msg = (err && err.message) ? err.message : 'Gagal terhubung ke server Apps Script.';
+            if (typeof onFailure === 'function') {
+              onFailure(msg);
+            } else {
+              showToast(msg, true);
+            }
+          });
+        if (typeof arg !== 'undefined') {
+          runner[fnName](arg);
+        } else {
+          runner[fnName]();
+        }
+      } else {
+        var mock = getLocalFallbackResponse_(fnName, arg);
+        if (typeof onSuccess === 'function') {
+          onSuccess(mock);
+        }
+      }
+    }
+
+    function getLocalFallbackResponse_(fnName, arg) {
+      if (fnName === 'apiGetBootstrapData') {
+        return {
+          ok: true,
+          settings: {
+            app_name: 'NurOSN',
+            app_tagline: 'Learn Smart, Think Beyond, Achieve Excellence.',
+            payment_info: 'Transfer Bank BSI 7123456789 a.n. NurOSN Edukasi atau QRIS Resmi NurOSN'
+          },
+          chapters: [
+            { chapter_id: 'CHP-BIL-01', bidang: 'Bilangan', kode_bab: 'BIL-01', judul_bab: 'Teori Bilangan & Keterbagian', deskripsi: 'FPB, KPK, modulo, bilangan prima, dan persamaan Diophantine.', urutan: 1 },
+            { chapter_id: 'CHP-ALJ-01', bidang: 'Aljabar', kode_bab: 'ALJ-01', judul_bab: 'Manipulasi Aljabar & Sistem Persamaan', deskripsi: 'Identitas aljabar, pemfaktoran, dan sistem persamaan.', urutan: 2 },
+            { chapter_id: 'CHP-GEO-01', bidang: 'Geometri dan Pengukuran', kode_bab: 'GEO-01', judul_bab: 'Kesebangunan Segitiga & Lingkaran', deskripsi: 'Sudut keliling, Pythagoras, dan luas bangun datar.', urutan: 3 },
+            { chapter_id: 'CHP-DAT-01', bidang: 'Data dan Ketidakpastian', kode_bab: 'DAT-01', judul_bab: 'Kombinatorika & Peluang Diskrit', deskripsi: 'Prinsip pencacahan, permutasi, dan peluang.', urutan: 4 }
+          ],
+          packages: [
+            { package_id: 'PKG-1M', nama_paket: 'NurOSN Pro 1 Bulan', durasi_hari: 30, harga_normal: 49000, harga_promo: 29000, deskripsi_fitur: 'Akses penuh arsip OSN-P & pembahasan 8 langkah.', is_popular: false },
+            { package_id: 'PKG-3M', nama_paket: 'NurOSN Pro 3 Bulan', durasi_hari: 90, harga_normal: 129000, harga_promo: 75000, deskripsi_fitur: 'Paket terpopuler untuk persiapan OSN-K hingga OSN-P.', is_popular: true }
+          ],
+          practiceSets: [
+            { set_id: 'PKT-OSNK-01', judul_paket: 'Simulasi Pemantapan OSN-K Paket 1', kategori_paket: 'SIMULASI', tingkat_osn: 'Kabupaten/Kota', bidang_fokus: 'Campuran Proporsional', durasi_menit: 60, jumlah_soal: 2, mode_default: 'UJIAN', akses_level: 'FREE', deskripsi: 'Simulasi terpadu dengan timer real-time.' }
+          ]
+        };
+      }
+      if (fnName === 'apiGetLessons') {
+        return {
+          ok: true,
+          items: [
+            {
+              lesson_id: 'LES-BIL-01',
+              chapter_id: 'CHP-BIL-01',
+              bidang: 'Bilangan',
+              judul_subbab: 'Keterbagian dan Aritmetika Modular',
+              level_kesulitan: 'Menengah',
+              akses_level: 'FREE',
+              ringkasan_singkat: 'Sifat habis dibagi, kongruensi modulo, dan pola sisa pangkat besar.',
+              konten_blocks_json: JSON.stringify([
+                { type: 'teks', title: 'Konsep Kongruensi', body: 'Jika $a$ dibagi $m$ bersisa $r$, ditulis $a \\equiv r \\pmod{m}$.' },
+                { type: 'trik', title: 'Trik Residu -1', body: 'Cari pangkat yang menghasilkan sisa $-1$ agar pangkat besar cepat disederhanakan.' }
+              ]),
+              is_locked: false
+            }
+          ]
+        };
+      }
+      if (fnName === 'apiGetQuestionsPaginated') {
+        var sampleQ = [
+          {
+            question_id: 'Q-OSN-001',
+            tipe_sumber: 'ARSIP_OSN',
+            tahun_osn: '2025',
+            tingkat_osn: 'Kabupaten/Kota',
+            sumber_resmi: 'Arsip OSN-K Matematika SMP 2025',
+            bidang: 'Bilangan',
+            kesulitan: 'Menengah',
+            akses_level: 'FREE',
+            tipe_soal: 'PG',
+            pertanyaan_latex: 'Jika bilangan bulat positif $n$ memenuhi $\\frac{n^2 + 12}{n + 2}$ bilangan bulat, jumlah semua nilai $n$ adalah ...',
+            opsi_a: '$10$',
+            opsi_b: '$14$',
+            opsi_c: '$18$',
+            opsi_d: '$22$',
+            kunci_jawaban: 'D',
+            hint_1: 'Ubah $\\frac{n^2 + 12}{n + 2} = (n - 2) + \\frac{16}{n + 2}$.',
+            hint_2: 'Nilai $n + 2$ adalah faktor positif dari $16$ yang lebih besar dari $2$.',
+            pembahasan_8_langkah: '1. Diketahui: $n \\in \\mathbb{Z}^+$.\n2. Ditanyakan: Jumlah nilai $n$.\n3. Konsep: Keterbagian.\n4. Rumus: $n^2 - 4 = (n-2)(n+2)$.\n5. Langkah: $(n-2) + \\frac{16}{n+2}$.\n6. Perhitungan: $n \\in \\{2, 6, 14\\} \\implies 2+6+14 = 22$.\n7. Jawaban Akhir: $22$.\n8. Alasan: Memisahkan bagian bulat dan sisa.',
+            metode_alternatif: 'Pembagian bersusun polinom.',
+            is_locked: false
+          }
+        ];
+        return { ok: true, items: sampleQ, total: sampleQ.length, hasMore: false };
+      }
+      if (fnName === 'apiStartPracticeSession') {
+        var fbQ = getLocalFallbackResponse_('apiGetQuestionsPaginated', {}).items;
+        return {
+          ok: true,
+          session: {
+            session_key: 'SES-PREVIEW',
+            set_id: (arg && arg.set_id) || 'CUSTOM',
+            judul_paket: 'Simulasi Pratinjau NurOSN',
+            durasi_menit: 30,
+            mode: (arg && arg.mode) || 'BELAJAR',
+            questions: fbQ
+          }
+        };
+      }
+      if (fnName === 'apiSubmitAttempt') {
+        return {
+          ok: true,
+          result: {
+            attempt_id: 'ATT-PREVIEW-001',
+            skor_persen: 100,
+            benar: 1,
+            salah: 0,
+            kosong: 0,
+            total_soal: 1,
+            status_penilaian: 'SELESAI',
+            submitted_at: 'Pratinjau Lokal'
+          }
+        };
+      }
+      if (fnName === 'apiGetStudentDashboard') {
+        return {
+          ok: true,
+          planType: (APP_STATE.user && APP_STATE.user.plan_type) || 'FREE',
+          history: [],
+          domainMastery: {
+            'Bilangan': { total: 4, benar: 3 },
+            'Aljabar': { total: 4, benar: 3 },
+            'Geometri dan Pengukuran': { total: 2, benar: 1 },
+            'Data dan Ketidakpastian': { total: 2, benar: 2 }
+          }
+        };
+      }
+      if (fnName === 'apiGetTricks') {
+        return {
+          ok: true,
+          items: [
+            {
+              trick_id: 'TRK-001',
+              bidang: 'Aljabar',
+              judul_trik: 'Trik Teleskopik Pecahan Berantai',
+              konsep_inti: 'Menguraikan $\\frac{1}{n(n+1)} = \\frac{1}{n} - \\frac{1}{n+1}$.',
+              syarat_penggunaan: 'Selisih faktor penyebut konstan.',
+              contoh_soal_latex: '$\\frac{1}{1\\times 2} + \\frac{1}{2\\times 3} + \\dots + \\frac{1}{99\\times 100}$',
+              metode_biasa_latex: 'Menyamakan penyebut seluruh suku.',
+              metode_cepat_latex: '$1 - \\frac{1}{100} = \\frac{99}{100}$',
+              batasan_trik: 'Kalikan $\\frac{1}{d}$ jika selisih faktor adalah $d$.',
+              akses_level: 'FREE'
+            }
+          ]
+        };
+      }
+      return { ok: true };
+    }
+
+    function updateHeaderUserUI() {
+      var user = APP_STATE.user;
+      var planPill = document.getElementById('userPlanPill');
+      var namePill = document.getElementById('userNamePill');
+      var authBtn = document.getElementById('authActionBtn');
+      var adminBtn = document.getElementById('navAdminBtn');
+
+      if (user) {
+        var isPro = (user.role === 'admin' || user.plan_type === 'PRO');
+        planPill.textContent = isPro ? 'PRO' : 'FREE';
+        planPill.className = isPro ? 'pill-badge pill-pro' : 'pill-badge';
+        namePill.textContent = String(user.nama_lengkap || user.email || 'Pengguna');
+        authBtn.textContent = 'Keluar';
+        authBtn.onclick = function() { logoutUser(); };
+        adminBtn.style.display = (user.role === 'admin') ? 'flex' : 'none';
+      } else {
+        planPill.textContent = 'FREE';
+        planPill.className = 'pill-badge';
+        namePill.textContent = 'Mode Tamu';
+        authBtn.textContent = 'Masuk / Daftar';
+        authBtn.onclick = function() { openAuthModal('login'); };
+        adminBtn.style.display = 'none';
+      }
+    }
+
+    function logoutUser() {
+      APP_STATE.user = null;
+      APP_STATE.dashboardData = null;
+      updateHeaderUserUI();
+      showToast('Anda telah keluar dari sesi akun.');
+      if (APP_STATE.currentPage === 'admin') {
+        navigateTo('dashboard');
+      } else {
+        renderCurrentPage();
+      }
+    }
+
+    function openAuthModal(mode) {
+      var isRegister = (mode === 'register');
+      var formHtml = '';
+      if (!isRegister) {
+        formHtml += '<form id="authForm" onsubmit="event.preventDefault(); submitLoginForm();">';
+        formHtml += '<div class="form-group"><label class="form-label">Portal Masuk</label>';
+        formHtml += '<select id="loginPortal"><option value="student">Portal Siswa</option><option value="admin">Portal Khusus Admin</option></select></div>';
+        formHtml += '<div class="form-group"><label class="form-label">Email</label>';
+        formHtml += '<input id="loginEmail" type="email" placeholder="nama@email.com" required /></div>';
+        formHtml += '<div class="form-group"><label class="form-label">Kata Sandi</label>';
+        formHtml += '<input id="loginPassword" type="password" placeholder="Masukkan kata sandi" required /></div>';
+        formHtml += '<button type="submit" class="btn btn-primary" style="width:100%;">Masuk Sekarang</button>';
+        formHtml += '<div class="mt-3" style="text-align:center;">';
+        formHtml += '<button type="button" class="btn btn-sm" onclick="openAuthModal(\'register\')">Belum punya akun? Daftar Siswa</button>';
+        formHtml += '</div></form>';
+      } else {
+        formHtml += '<form id="regForm" onsubmit="event.preventDefault(); submitRegisterForm();">';
+        formHtml += '<div class="form-group"><label class="form-label">Nama Lengkap</label>';
+        formHtml += '<input id="regNama" type="text" placeholder="Nama lengkap siswa" required /></div>';
+        formHtml += '<div class="form-group"><label class="form-label">Email</label>';
+        formHtml += '<input id="regEmail" type="email" placeholder="siswa@sekolah.sch.id" required /></div>';
+        formHtml += '<div class="form-group"><label class="form-label">Kata Sandi (min. 6 karakter)</label>';
+        formHtml += '<input id="regPassword" type="password" minlength="6" required /></div>';
+        formHtml += '<div class="form-group"><label class="form-label">Kelas SMP</label>';
+        formHtml += '<select id="regKelas"><option value="7">Kelas 7</option><option value="8" selected>Kelas 8</option><option value="9">Kelas 9</option></select></div>';
+        formHtml += '<div class="form-group"><label class="form-label">Asal Sekolah</label>';
+        formHtml += '<input id="regSekolah" type="text" placeholder="Contoh: SMP Negeri 1 Salatiga" /></div>';
+        formHtml += '<div class="form-group"><label class="form-label">Target OSN</label>';
+        formHtml += '<select id="regTarget"><option value="OSN Kabupaten/Kota">OSN Kabupaten/Kota</option><option value="OSN Provinsi">OSN Provinsi</option><option value="Nasional">Nasional</option></select></div>';
+        formHtml += '<button type="submit" class="btn btn-primary" style="width:100%;">Daftar Akun Gratis</button>';
+        formHtml += '<div class="mt-3" style="text-align:center;">';
+        formHtml += '<button type="button" class="btn btn-sm" onclick="openAuthModal(\'login\')">Sudah punya akun? Masuk</button>';
+        formHtml += '</div></form>';
+      }
+      openModal(isRegister ? 'Daftar Akun Siswa NurOSN' : 'Masuk ke NurOSN', '', formHtml, null);
+    }
+
+    function submitLoginForm() {
+      var payload = {
+        portal: document.getElementById('loginPortal').value,
+        email: document.getElementById('loginEmail').value,
+        password: document.getElementById('loginPassword').value
+      };
+      callServer('apiLoginUser', payload, function(res) {
+        if (!res || !res.ok) {
+          showToast((res && res.message) || 'Gagal masuk.', true);
+          return;
+        }
+        APP_STATE.user = res.user;
+        closeModal();
+        updateHeaderUserUI();
+        showToast('Selamat datang, ' + res.user.nama_lengkap + '!');
+        if (res.user.role === 'admin') {
+          navigateTo('admin');
+        } else {
+          renderCurrentPage();
+        }
+      });
+    }
+
+    function submitRegisterForm() {
+      var payload = {
+        nama_lengkap: document.getElementById('regNama').value,
+        email: document.getElementById('regEmail').value,
+        password: document.getElementById('regPassword').value,
+        kelas: document.getElementById('regKelas').value,
+        asal_sekolah: document.getElementById('regSekolah').value,
+        target_osn: document.getElementById('regTarget').value
+      };
+      callServer('apiRegisterStudent', payload, function(res) {
+        if (!res || !res.ok) {
+          showToast((res && res.message) || 'Gagal mendaftar.', true);
+          return;
+        }
+        APP_STATE.user = res.user;
+        closeModal();
+        updateHeaderUserUI();
+        showToast('Pendaftaran berhasil! Akun aktif.');
+        renderCurrentPage();
+      });
+    }
+
+    function navigateTo(pageKey) {
+      if (pageKey === 'admin' && (!APP_STATE.user || APP_STATE.user.role !== 'admin')) {
+        showToast('Akses Panel Admin khusus administrator.', true);
+        return;
+      }
+      APP_STATE.currentPage = pageKey;
+      var btns = document.querySelectorAll('.nav-btn');
+      for (var i = 0; i < btns.length; i++) {
+        var b = btns[i];
+        if (b.getAttribute('data-page') === pageKey) {
+          b.classList.add('active');
+        } else {
+          b.classList.remove('active');
+        }
+      }
+      var titleMap = {
+        'dashboard': 'Dashboard',
+        'materi': 'Materi OSN',
+        'bank-soal': 'Bank Soal',
+        'latihan': 'Latihan & Simulasi',
+        'trik': 'Trik OSN',
+        'pro': 'Paket Pro',
+        'admin': 'Panel Admin'
+      };
+      document.getElementById('pageTitle').textContent = titleMap[pageKey] || 'NurOSN';
+      var sb = document.getElementById('sidebar');
+      if (sb.classList.contains('open')) sb.classList.remove('open');
+      renderCurrentPage();
+    }
+
+    function renderCurrentPage() {
+      var p = APP_STATE.currentPage;
+      if (p === 'dashboard') {
+        renderDashboardPage();
+      } else if (p === 'materi') {
+        renderMateriPage();
+      } else if (p === 'bank-soal') {
+        renderBankSoalPage();
+      } else if (p === 'latihan') {
+        renderLatihanPage();
+      } else if (p === 'trik') {
+        renderTrikPage();
+      } else if (p === 'pro') {
+        renderProPage();
+      } else if (p === 'admin') {
+        renderAdminPage();
+      }
+    }
+
+    function renderDashboardPage() {
+      var container = document.getElementById('viewContainer');
+      var uid = APP_STATE.user ? APP_STATE.user.user_id : '';
+      callServer('apiGetStudentDashboard', uid, function(res) {
+        if (res && res.ok) {
+          APP_STATE.dashboardData = res;
+        }
+        var dash = APP_STATE.dashboardData || {
+          planType: 'FREE',
+          history: [],
+          domainMastery: {
+            'Bilangan': { total: 0, benar: 0 },
+            'Aljabar': { total: 0, benar: 0 },
+            'Geometri dan Pengukuran': { total: 0, benar: 0 },
+            'Data dan Ketidakpastian': { total: 0, benar: 0 }
+          }
+        };
+
+        var html = '';
+        html += '<div class="glass-card mb-3">';
+        html += '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">';
+        html += '<div>';
+        html += '<div style="font-size:1.2rem;font-weight:800;">Persiapan Olimpiade Sains Nasional Matematika SMP</div>';
+        html += '<div class="muted mt-2">Latihan terstruktur untuk 4 domain utama: Bilangan, Aljabar, Geometri & Pengukuran, serta Data & Ketidakpastian.</div>';
+        html += '</div>';
+        html += '<div style="display:flex;gap:8px;flex-wrap:wrap;">';
+        html += '<button class="btn btn-primary" onclick="navigateTo(\'latihan\')">Mulai Latihan / Simulasi</button>';
+        html += '<button class="btn" onclick="navigateTo(\'bank-soal\')">Jelajahi Bank Soal</button>';
+        html += '</div></div></div>';
+
+        html += '<div class="grid-4 mb-3">';
+        var domains = Object.keys(dash.domainMastery);
+        for (var i = 0; i < domains.length; i++) {
+          var dName = domains[i];
+          var st = dash.domainMastery[dName] || { total: 0, benar: 0 };
+          var pct = st.total > 0 ? Math.round((st.benar / st.total) * 100) : 0;
+          html += '<div class="glass-card">';
+          html += '<div class="muted">' + escapeHtml_(dName) + '</div>';
+          html += '<div class="stat-num">' + pct + '%</div>';
+          html += '<div class="muted mt-2">' + st.benar + ' benar dari ' + st.total + ' soal</div>';
+          html += '<div class="progress-track"><div class="progress-fill" style="width:' + pct + '%;"></div></div>';
+          html += '</div>';
+        }
+        html += '</div>';
+
+        html += '<div class="glass-card">';
+        html += '<div style="font-weight:700;font-size:1rem;">Riwayat Pengerjaan Terbaru</div>';
+        if (!APP_STATE.user) {
+          html += '<div class="muted mt-2">Masuk dengan akun siswa untuk menyimpan dan memantau riwayat latihan serta simulasi Anda.</div>';
+        } else if (!dash.history || dash.history.length === 0) {
+          html += '<div class="muted mt-2">Belum ada riwayat pengerjaan. Mulai sesi latihan atau simulasi pertama Anda!</div>';
+        } else {
+          html += '<div class="table-wrap"><table><thead><tr>';
+          html += '<th>Paket / Sesi</th><th>Mode</th><th>Skor</th><th>Benar</th><th>Waktu</th>';
+          html += '</tr></thead><tbody>';
+          for (var h = 0; h < dash.history.length; h++) {
+            var item = dash.history[h];
+            html += '<tr>';
+            html += '<td>' + escapeHtml_(item.judul_paket) + '</td>';
+            html += '<td>' + escapeHtml_(item.mode) + '</td>';
+            html += '<td><strong>' + item.skor_persen + '%</strong></td>';
+            html += '<td>' + item.benar + '</td>';
+            html += '<td>' + escapeHtml_(item.submitted_at) + '</td>';
+            html += '</tr>';
+          }
+          html += '</tbody></table></div>';
+        }
+        html += '</div>';
+
+        container.innerHTML = html;
+        typesetMath();
+      });
+    }
+
+    function renderMateriPage() {
+      var container = document.getElementById('viewContainer');
+      var uid = APP_STATE.user ? APP_STATE.user.user_id : '';
+      callServer('apiGetLessons', { user_id: uid }, function(res) {
+        var items = (res && res.ok && res.items) ? res.items : [];
+        APP_STATE.lessons = items;
+
+        var html = '<div class="glass-card mb-3">';
+        html += '<div style="font-weight:700;font-size:1.05rem;">Modul Materi Olimpiade Matematika SMP</div>';
+        html += '<div class="muted mt-2">Pilih subbab untuk membuka materi konsep, rumus inti, dan contoh soal.</div>';
+        html += '</div>';
+
+        if (items.length === 0) {
+          html += '<div class="glass-card"><div class="muted">Belum ada materi yang dipublikasikan.</div></div>';
+        } else {
+          html += '<div class="grid-2">';
+          for (var i = 0; i < items.length; i++) {
+            var les = items[i];
+            html += '<div class="glass-card">';
+            html += '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">';
+            html += '<span class="pill-badge">' + escapeHtml_(les.bidang) + '</span>';
+            html += '<span class="pill-badge ' + (les.akses_level === 'PRO' ? 'pill-pro' : '') + '">' + escapeHtml_(les.akses_level) + '</span>';
+            html += '</div>';
+            html += '<div style="font-size:1.02rem;font-weight:700;margin-top:10px;">' + escapeHtml_(les.judul_subbab) + '</div>';
+            html += '<div class="muted mt-2">' + escapeHtml_(les.ringkasan_singkat) + '</div>';
+            html += '<div class="mt-3">';
+            if (les.is_locked) {
+              html += '<button class="btn btn-sm" onclick="navigateTo(\'pro\')">Terkunci — Lihat Paket Pro</button>';
+            } else {
+              html += '<button class="btn btn-sm btn-primary" onclick="openLessonDetail(\'' + escapeJsAttr_(les.lesson_id) + '\')">Buka Materi</button>';
+            }
+            html += '</div></div>';
+          }
+          html += '</div>';
+        }
+
+        html += '<div id="lessonDetailPanel" class="mt-4"></div>';
+        container.innerHTML = html;
+        typesetMath();
+      });
+    }
+
+    function openLessonDetail(lessonId) {
+      var uid = APP_STATE.user ? APP_STATE.user.user_id : '';
+      callServer('apiGetLessons', { lesson_id: lessonId, user_id: uid }, function(res) {
+        if (!res || !res.ok || !res.items || res.items.length === 0) return;
+        var les = res.items[0];
+        var blocks = [];
+        try { blocks = JSON.parse(les.konten_blocks_json || '[]'); } catch (e) {}
+
+        var out = '<div class="glass-card">';
+        out += '<div style="display:flex;justify-content:space-between;align-items:center;">';
+        out += '<div style="font-size:1.1rem;font-weight:800;color:var(--accent);">' + escapeHtml_(les.judul_subbab) + '</div>';
+        out += '<button class="btn btn-sm" onclick="document.getElementById(\'lessonDetailPanel\').innerHTML=\'\'">Tutup</button>';
+        out += '</div>';
+        for (var i = 0; i < blocks.length; i++) {
+          var b = blocks[i];
+          out += '<div class="step-box">';
+          out += '<div style="font-weight:700;margin-bottom:6px;">' + escapeHtml_(b.title || 'Bagian Materi') + '</div>';
+          out += '<div>' + escapeHtml_(b.body || '') + '</div>';
+          out += '</div>';
+        }
+        out += '</div>';
+        document.getElementById('lessonDetailPanel').innerHTML = out;
+        typesetMath();
+      });
+    }
+
+    function renderBankSoalPage() {
+      var container = document.getElementById('viewContainer');
+      var f = APP_STATE.questions.filters;
+
+      var html = '<div class="glass-card mb-3">';
+      html += '<div style="font-weight:700;font-size:1.05rem;margin-bottom:10px;">Bank Soal & Arsip OSN</div>';
+      html += '<div class="filter-bar">';
+      html += '<select id="qFilterBidang" onchange="applyQuestionFilters()">';
+      html += '<option value="">Semua Bidang</option>';
+      html += '<option value="Bilangan"' + (f.bidang === 'Bilangan' ? ' selected' : '') + '>Bilangan</option>';
+      html += '<option value="Aljabar"' + (f.bidang === 'Aljabar' ? ' selected' : '') + '>Aljabar</option>';
+      html += '<option value="Geometri dan Pengukuran"' + (f.bidang === 'Geometri dan Pengukuran' ? ' selected' : '') + '>Geometri dan Pengukuran</option>';
+      html += '<option value="Data dan Ketidakpastian"' + (f.bidang === 'Data dan Ketidakpastian' ? ' selected' : '') + '>Data dan Ketidakpastian</option>';
+      html += '</select>';
+      html += '<select id="qFilterKesulitan" onchange="applyQuestionFilters()">';
+      html += '<option value="">Semua Kesulitan</option>';
+      html += '<option value="Mudah"' + (f.kesulitan === 'Mudah' ? ' selected' : '') + '>Mudah</option>';
+      html += '<option value="Menengah"' + (f.kesulitan === 'Menengah' ? ' selected' : '') + '>Menengah</option>';
+      html += '<option value="Sulit"' + (f.kesulitan === 'Sulit' ? ' selected' : '') + '>Sulit</option>';
+      html += '<option value="Olimpiade"' + (f.kesulitan === 'Olimpiade' ? ' selected' : '') + '>Olimpiade</option>';
+      html += '</select>';
+      html += '<input id="qFilterKeyword" type="text" value="' + escapeHtmlAttr_(f.keyword) + '" placeholder="Cari kata kunci soal..." onkeydown="if(event.key===\'Enter\')applyQuestionFilters()" />';
+      html += '<button class="btn btn-primary" onclick="applyQuestionFilters()">Terapkan Filter</button>';
+      html += '</div></div>';
+
+      html += '<div id="questionListArea"></div>';
+      html += '<div id="questionLoadMoreArea" class="mt-3" style="text-align:center;"></div>';
+
+      container.innerHTML = html;
+      loadQuestionsBatch(true);
+    }
+
+    function applyQuestionFilters() {
+      APP_STATE.questions.filters.bidang = document.getElementById('qFilterBidang').value;
+      APP_STATE.questions.filters.kesulitan = document.getElementById('qFilterKesulitan').value;
+      APP_STATE.questions.filters.keyword = document.getElementById('qFilterKeyword').value;
+      loadQuestionsBatch(true);
+    }
+
+    function loadQuestionsBatch(reset) {
+      if (reset) {
+        APP_STATE.questions.items = [];
+        document.getElementById('questionListArea').innerHTML = '<div class="glass-card"><div class="muted">Memuat soal...</div></div>';
+      }
+      var f = APP_STATE.questions.filters;
+      var uid = APP_STATE.user ? APP_STATE.user.user_id : '';
+      callServer('apiGetQuestionsPaginated', {
+        bidang: f.bidang,
+        kesulitan: f.kesulitan,
+        keyword: f.keyword,
+        offset: APP_STATE.questions.items.length,
+        limit: 8,
+        user_id: uid
+      }, function(res) {
+        if (!res || !res.ok) {
+          showToast((res && res.message) || 'Gagal memuat soal.', true);
+          return;
+        }
+        APP_STATE.questions.items = APP_STATE.questions.items.concat(res.items || []);
+        APP_STATE.questions.total = res.total || 0;
+        APP_STATE.questions.hasMore = Boolean(res.hasMore);
+        renderQuestionsListHtml_();
+      });
+    }
+
+    function renderQuestionsListHtml_() {
+      var listArea = document.getElementById('questionListArea');
+      var moreArea = document.getElementById('questionLoadMoreArea');
+      var items = APP_STATE.questions.items;
+
+      if (!items || items.length === 0) {
+        listArea.innerHTML = '<div class="glass-card"><div class="muted">Tidak ada soal yang sesuai dengan filter.</div></div>';
+        moreArea.innerHTML = '';
+        return;
+      }
+
+      var html = '';
+      for (var i = 0; i < items.length; i++) {
+        var q = items[i];
+        html += '<div class="glass-card mb-3">';
+        html += '<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">';
+        html += '<div><span class="pill-badge">' + escapeHtml_(q.bidang) + '</span> <span class="pill-badge">' + escapeHtml_(q.kesulitan) + '</span> <span class="muted">' + escapeHtml_(q.question_id) + '</span></div>';
+        html += '<span class="pill-badge ' + (q.akses_level === 'PRO' ? 'pill-pro' : '') + '">' + escapeHtml_(q.akses_level) + '</span>';
+        html += '</div>';
+        html += '<div class="mt-3" style="font-size:0.98rem;">' + escapeHtml_(q.pertanyaan_latex) + '</div>';
+
+        if (q.tipe_soal === 'PG') {
+          html += '<div class="grid-2 mt-2">';
+          html += '<div class="muted">A. ' + escapeHtml_(q.opsi_a) + '</div>';
+          html += '<div class="muted">B. ' + escapeHtml_(q.opsi_b) + '</div>';
+          html += '<div class="muted">C. ' + escapeHtml_(q.opsi_c) + '</div>';
+          html += '<div class="muted">D. ' + escapeHtml_(q.opsi_d) + '</div>';
+          html += '</div>';
+        }
+
+        html += '<div class="mt-3" style="display:flex;gap:8px;flex-wrap:wrap;">';
+        if (q.is_locked) {
+          html += '<button class="btn btn-sm" onclick="navigateTo(\'pro\')">Buka Pembahasan dengan Paket Pro</button>';
+        } else {
+          html += '<button class="btn btn-sm" onclick="openQuestionGuideModal(' + i + ', \'hint1\')">Hint 1</button>';
+          html += '<button class="btn btn-sm" onclick="openQuestionGuideModal(' + i + ', \'hint2\')">Hint 2</button>';
+          html += '<button class="btn btn-sm btn-primary" onclick="openQuestionGuideModal(' + i + ', \'solution\')">Pembahasan 8 Langkah</button>';
+        }
+        html += '</div></div>';
+      }
+
+      listArea.innerHTML = html;
+      if (APP_STATE.questions.hasMore) {
+        moreArea.innerHTML = '<button class="btn" onclick="loadQuestionsBatch(false)">Muat Lebih Banyak (' + items.length + ' / ' + APP_STATE.questions.total + ')</button>';
+      } else {
+        moreArea.innerHTML = '<div class="muted">Menampilkan seluruh ' + items.length + ' soal yang cocok.</div>';
+      }
+      typesetMath();
+    }
+
+    function openQuestionGuideModal(idx, kind) {
+      var q = APP_STATE.questions.items[idx];
+      if (!q) return;
+      if (kind === 'hint1') {
+        openModal('Petunjuk 1 — ' + q.question_id, q.hint_1 || 'Belum ada petunjuk 1.', '', null);
+      } else if (kind === 'hint2') {
+        openModal('Petunjuk 2 — ' + q.question_id, q.hint_2 || 'Belum ada petunjuk 2.', '', null);
+      } else {
+        var extra = q.metode_alternatif ? '<div class="step-box"><strong>Metode Alternatif:</strong>\n' + escapeHtml_(q.metode_alternatif) + '</div>' : '';
+        openModal('Pembahasan 8 Langkah — ' + q.question_id, '', '<div class="step-box">' + escapeHtml_(q.pembahasan_8_langkah || 'Belum tersedia.') + '</div>' + extra, null);
+      }
+    }
+
+    function renderLatihanPage() {
+      var container = document.getElementById('viewContainer');
+      if (APP_STATE.session && APP_STATE.session.questions && APP_STATE.session.questions.length > 0) {
+        renderActiveSessionHtml_();
+        return;
+      }
+
+      var sets = APP_STATE.bootstrap.practiceSets || [];
+      var html = '<div class="grid-2">';
+
+      html += '<div class="glass-card">';
+      html += '<div style="font-weight:700;font-size:1.05rem;">Paket Simulasi & Latihan Tersedia</div>';
+      html += '<div class="muted mt-2">Pilih paket terkurasi untuk langsung memulai sesi.</div>';
+      if (sets.length === 0) {
+        html += '<div class="muted mt-3">Belum ada paket tersedia. Gunakan generator latihan mandiri di samping.</div>';
+      } else {
+        for (var i = 0; i < sets.length; i++) {
+          var s = sets[i];
+          html += '<div class="step-box">';
+          html += '<div style="font-weight:700;">' + escapeHtml_(s.judul_paket) + '</div>';
+          html += '<div class="muted mt-2">' + escapeHtml_(s.deskripsi) + '</div>';
+          html += '<div class="muted mt-2">Durasi: ' + s.durasi_menit + ' menit • Mode: ' + escapeHtml_(s.mode_default) + '</div>';
+          html += '<button class="btn btn-sm btn-primary mt-3" onclick="startSession({ set_id: \'' + escapeJsAttr_(s.set_id) + '\', mode: \'' + escapeJsAttr_(s.mode_default) + '\' })">Mulai Paket</button>';
+          html += '</div>';
+        }
+      }
+      html += '</div>';
+
+      html += '<div class="glass-card">';
+      html += '<div style="font-weight:700;font-size:1.05rem;">Sesi Latihan Mandiri Kustom</div>';
+      html += '<form class="mt-3" onsubmit="event.preventDefault(); startCustomSession();">';
+      html += '<div class="form-group"><label class="form-label">Bidang</label>';
+      html += '<select id="customBidang"><option value="CAMPURAN">Campuran Semua Bidang</option><option value="Bilangan">Bilangan</option><option value="Aljabar">Aljabar</option><option value="Geometri dan Pengukuran">Geometri dan Pengukuran</option><option value="Data dan Ketidakpastian">Data dan Ketidakpastian</option></select></div>';
+      html += '<div class="form-group"><label class="form-label">Tingkat Kesulitan</label>';
+      html += '<select id="customKesulitan"><option value="SEMUA">Semua Tingkat</option><option value="Mudah">Mudah</option><option value="Menengah">Menengah</option><option value="Sulit">Sulit</option><option value="Olimpiade">Olimpiade</option></select></div>';
+      html += '<div class="form-group"><label class="form-label">Jumlah Soal</label>';
+      html += '<select id="customJumlah"><option value="3">3 Soal</option><option value="5" selected>5 Soal</option><option value="10">10 Soal</option></select></div>';
+      html += '<div class="form-group"><label class="form-label">Mode Pengerjaan</label>';
+      html += '<select id="customMode"><option value="BELAJAR">Mode Belajar (Bisa lihat hint & pembahasan)</option><option value="UJIAN">Mode Ujian (Fokus timer & submit akhir)</option></select></div>';
+      html += '<button type="submit" class="btn btn-primary" style="width:100%;">Mulai Latihan Mandiri</button>';
+      html += '</form></div>';
+
+      html += '</div>';
+      if (APP_STATE.lastAttemptResult) {
+        var r = APP_STATE.lastAttemptResult;
+        html += '<div class="glass-card mt-4">';
+        html += '<div style="font-weight:800;color:var(--accent);font-size:1.05rem;">Hasil Sesi Terakhir: Skor ' + r.skor_persen + '%</div>';
+        html += '<div class="muted mt-2">Benar: ' + r.benar + ' • Salah: ' + r.salah + ' • Kosong: ' + r.kosong + ' (ID: ' + escapeHtml_(r.attempt_id) + ')</div>';
+        html += '</div>';
+      }
+
+      container.innerHTML = html;
+      typesetMath();
+    }
+
+    function startCustomSession() {
+      startSession({
+        bidang: document.getElementById('customBidang').value,
+        kesulitan: document.getElementById('customKesulitan').value,
+        jumlah_soal: parseInt(document.getElementById('customJumlah').value, 10) || 5,
+        mode: document.getElementById('customMode').value,
+        acak: true
+      });
+    }
+
+    function startSession(opts) {
+      opts.user_id = APP_STATE.user ? APP_STATE.user.user_id : '';
+      callServer('apiStartPracticeSession', opts, function(res) {
+        if (!res || !res.ok || !res.session) {
+          showToast((res && res.message) || 'Tidak dapat memulai sesi.', true);
+          return;
+        }
+        APP_STATE.session = res.session;
+        APP_STATE.sessionAnswers = {};
+        APP_STATE.sessionIndex = 0;
+        APP_STATE.sessionHintsShown = {};
+        APP_STATE.sessionSolutionShown = {};
+        APP_STATE.sessionTimerSec = 0;
+
+        if (APP_STATE.sessionTimerId) clearInterval(APP_STATE.sessionTimerId);
+        APP_STATE.sessionTimerId = setInterval(function() {
+          APP_STATE.sessionTimerSec++;
+          var tEl = document.getElementById('sessionTimerDisplay');
+          if (tEl) {
+            var mins = Math.floor(APP_STATE.sessionTimerSec / 60);
+            var secs = APP_STATE.sessionTimerSec % 60;
+            tEl.textContent = (mins < 10 ? '0' : '') + mins + ':' + (secs < 10 ? '0' : '') + secs;
+          }
+        }, 1000);
+
+        renderActiveSessionHtml_();
+      });
+    }
+
+    function renderActiveSessionHtml_() {
+      var container = document.getElementById('viewContainer');
+      var ses = APP_STATE.session;
+      var qs = ses.questions || [];
+      var idx = APP_STATE.sessionIndex;
+      var q = qs[idx];
+      var currentAns = APP_STATE.sessionAnswers[q.question_id] || '';
+
+      var html = '<div class="glass-card">';
+      html += '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">';
+      html += '<div><div style="font-weight:800;">' + escapeHtml_(ses.judul_paket) + '</div><div class="muted">Soal ' + (idx + 1) + ' dari ' + qs.length + ' • Mode: ' + escapeHtml_(ses.mode) + '</div></div>';
+      html += '<div style="display:flex;align-items:center;gap:10px;"><span class="pill-badge">Waktu: <strong id="sessionTimerDisplay">00:00</strong></span><button class="btn btn-sm" onclick="cancelSession()">Keluar</button></div>';
+      html += '</div>';
+
+      html += '<div class="mt-4" style="font-size:1.02rem;">' + escapeHtml_(q.pertanyaan_latex) + '</div>';
+
+      if (q.tipe_soal === 'ISIAN') {
+        html += '<div class="form-group mt-3"><label class="form-label">Jawaban Isian Singkat</label>';
+        html += '<input type="text" value="' + escapeHtmlAttr_(currentAns) + '" placeholder="Ketik jawaban Anda..." oninput="saveSessionAnswer(\'' + escapeJsAttr_(q.question_id) + '\', this.value)" /></div>';
+      } else {
+        var optsArr = [
+          { key: 'A', label: q.opsi_a },
+          { key: 'B', label: q.opsi_b },
+          { key: 'C', label: q.opsi_c },
+          { key: 'D', label: q.opsi_d }
+        ];
+        for (var i = 0; i < optsArr.length; i++) {
+          var op = optsArr[i];
+          var isSel = (currentAns === op.key);
+          html += '<button type="button" class="option-btn ' + (isSel ? 'selected' : '') + '" onclick="saveSessionAnswer(\'' + escapeJsAttr_(q.question_id) + '\', \'' + op.key + '\')">';
+          html += '<strong>' + op.key + '.</strong> <span>' + escapeHtml_(op.label) + '</span></button>';
+        }
+      }
+
+      if (ses.mode === 'BELAJAR') {
+        html += '<div class="mt-3" style="display:flex;gap:8px;flex-wrap:wrap;">';
+        html += '<button type="button" class="btn btn-sm" onclick="toggleSessionHelp(\'' + escapeJsAttr_(q.question_id) + '\', \'hint1\')">Hint 1</button>';
+        html += '<button type="button" class="btn btn-sm" onclick="toggleSessionHelp(\'' + escapeJsAttr_(q.question_id) + '\', \'hint2\')">Hint 2</button>';
+        html += '<button type="button" class="btn btn-sm" onclick="toggleSessionHelp(\'' + escapeJsAttr_(q.question_id) + '\', \'sol\')">Pembahasan</button>';
+        html += '</div>';
+
+        var hState = APP_STATE.sessionHintsShown[q.question_id] || 0;
+        if (hState >= 1 && q.hint_1) {
+          html += '<div class="step-box"><strong>Hint 1:</strong> ' + escapeHtml_(q.hint_1) + '</div>';
+        }
+        if (hState >= 2 && q.hint_2) {
+          html += '<div class="step-box"><strong>Hint 2:</strong> ' + escapeHtml_(q.hint_2) + '</div>';
+        }
+        if (APP_STATE.sessionSolutionShown[q.question_id]) {
+          html += '<div class="step-box"><strong>Kunci: ' + escapeHtml_(q.kunci_jawaban) + '</strong>\n' + escapeHtml_(q.pembahasan_8_langkah || '') + '</div>';
+        }
+      }
+
+      html += '<div class="mt-4" style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;">';
+      html += '<button type="button" class="btn" ' + (idx === 0 ? 'disabled' : '') + ' onclick="moveSessionQuestion(-1)">Sebelumnya</button>';
+      html += '<div style="display:flex;gap:8px;">';
+      if (idx < qs.length - 1) {
+        html += '<button type="button" class="btn" onclick="moveSessionQuestion(1)">Berikutnya</button>';
+      }
+      html += '<button type="button" class="btn btn-primary" onclick="confirmSubmitSession()">Selesai & Kumpulkan</button>';
+      html += '</div></div></div>';
+
+      container.innerHTML = html;
+      typesetMath();
+    }
+
+    function saveSessionAnswer(qid, val) {
+      APP_STATE.sessionAnswers[qid] = val;
+      if (APP_STATE.session && APP_STATE.session.questions[APP_STATE.sessionIndex].tipe_soal !== 'ISIAN') {
+        renderActiveSessionHtml_();
+      }
+    }
+
+    function toggleSessionHelp(qid, type) {
+      if (type === 'hint1') {
+        APP_STATE.sessionHintsShown[qid] = Math.max(APP_STATE.sessionHintsShown[qid] || 0, 1);
+      } else if (type === 'hint2') {
+        APP_STATE.sessionHintsShown[qid] = Math.max(APP_STATE.sessionHintsShown[qid] || 0, 2);
+      } else if (type === 'sol') {
+        APP_STATE.sessionSolutionShown[qid] = true;
+      }
+      renderActiveSessionHtml_();
+    }
+
+    function moveSessionQuestion(delta) {
+      var nextIdx = APP_STATE.sessionIndex + delta;
+      if (nextIdx >= 0 && nextIdx < APP_STATE.session.questions.length) {
+        APP_STATE.sessionIndex = nextIdx;
+        renderActiveSessionHtml_();
+      }
+    }
+
+    function cancelSession() {
+      openModal('Batalkan Sesi?', 'Progres jawaban pada sesi ini tidak akan disimpan. Yakin keluar?', '', function() {
+        if (APP_STATE.sessionTimerId) clearInterval(APP_STATE.sessionTimerId);
+        APP_STATE.session = null;
+        closeModal();
+        renderLatihanPage();
+      });
+    }
+
+    function confirmSubmitSession() {
+      openModal('Kumpulkan Jawaban?', 'Pastikan seluruh soal sudah diperiksa sebelum dikirim.', '', function() {
+        closeModal();
+        submitSessionNow_();
+      });
+    }
+
+    function submitSessionNow_() {
+      if (APP_STATE.sessionTimerId) clearInterval(APP_STATE.sessionTimerId);
+      var ses = APP_STATE.session;
+      var qids = [];
+      for (var i = 0; i < ses.questions.length; i++) {
+        qids.push(ses.questions[i].question_id);
+      }
+      var payload = {
+        user_id: APP_STATE.user ? APP_STATE.user.user_id : '',
+        nama_siswa: APP_STATE.user ? APP_STATE.user.nama_lengkap : 'Siswa NurOSN',
+        set_id: ses.set_id,
+        judul_paket: ses.judul_paket,
+        mode: ses.mode,
+        jawaban_map: APP_STATE.sessionAnswers,
+        question_ids: qids,
+        durasi_detik: APP_STATE.sessionTimerSec
+      };
+
+      callServer('apiSubmitAttempt', payload, function(res) {
+        APP_STATE.session = null;
+        if (res && res.ok && res.result) {
+          APP_STATE.lastAttemptResult = res.result;
+          showToast('Sesi selesai! Skor Anda: ' + res.result.skor_persen + '%');
+        }
+        renderLatihanPage();
+      });
+    }
+
+    function renderTrikPage() {
+      var container = document.getElementById('viewContainer');
+      callServer('apiGetTricks', 'SEMUA', function(res) {
+        var items = (res && res.ok && res.items) ? res.items : [];
+        APP_STATE.tricks = items;
+
+        var html = '<div class="glass-card mb-3">';
+        html += '<div style="font-weight:700;font-size:1.05rem;">Kumpulan Trik Cepat & Strategi Olimpiade</div>';
+        html += '<div class="muted mt-2">Bandingkan metode standar dengan langkah cepat beserta syarat dan batasannya.</div>';
+        html += '</div>';
+
+        for (var i = 0; i < items.length; i++) {
+          var t = items[i];
+          html += '<div class="glass-card mb-3">';
+          html += '<span class="pill-badge">' + escapeHtml_(t.bidang) + '</span>';
+          html += '<div style="font-size:1.05rem;font-weight:800;color:var(--accent);margin-top:8px;">' + escapeHtml_(t.judul_trik) + '</div>';
+          html += '<div class="mt-2">' + escapeHtml_(t.konsep_inti) + '</div>';
+          html += '<div class="grid-2 mt-3">';
+          html += '<div class="step-box"><strong>Metode Standar:</strong>\n' + escapeHtml_(t.metode_biasa_latex) + '</div>';
+          html += '<div class="step-box"><strong>Metode Cepat:</strong>\n' + escapeHtml_(t.metode_cepat_latex) + '</div>';
+          html += '</div>';
+          html += '<div class="muted mt-3"><strong>Syarat:</strong> ' + escapeHtml_(t.syarat_penggunaan) + ' • <strong>Batasan:</strong> ' + escapeHtml_(t.batasan_trik) + '</div>';
+          html += '</div>';
+        }
+
+        container.innerHTML = html;
+        typesetMath();
+      });
+    }
+
+    function renderProPage() {
+      var container = document.getElementById('viewContainer');
+      var pkgs = APP_STATE.bootstrap.packages || [];
+      var payInfo = (APP_STATE.bootstrap.settings && APP_STATE.bootstrap.settings.payment_info) || 'Hubungi admin untuk detail pembayaran.';
+
+      var html = '<div class="glass-card mb-3">';
+      html += '<div style="font-weight:800;font-size:1.1rem;color:var(--accent);">Upgrade ke NurOSN Pro</div>';
+      html += '<div class="muted mt-2">' + escapeHtml_(payInfo) + '</div>';
+      html += '</div>';
+
+      html += '<div class="grid-3">';
+      for (var i = 0; i < pkgs.length; i++) {
+        var p = pkgs[i];
+        html += '<div class="glass-card">';
+        if (p.is_popular) {
+          html += '<span class="pill-badge pill-pro mb-2">PALING POPULER</span>';
+        }
+        html += '<div style="font-size:1.02rem;font-weight:700;margin-top:6px;">' + escapeHtml_(p.nama_paket) + '</div>';
+        html += '<div class="stat-num">Rp ' + Number(p.harga_promo || p.harga_normal).toLocaleString('id-ID') + '</div>';
+        html += '<div class="muted mt-2">' + escapeHtml_(p.deskripsi_fitur) + '</div>';
+        html += '<button class="btn btn-primary mt-4" style="width:100%;" onclick="openSubscriptionOrderModal(\'' + escapeJsAttr_(p.package_id) + '\', \'' + escapeJsAttr_(p.nama_paket) + '\', \'' + escapeJsAttr_(String(p.harga_promo || p.harga_normal)) + '\')">Pesan Paket</button>';
+        html += '</div>';
+      }
+      html += '</div>';
+
+      container.innerHTML = html;
+      typesetMath();
+    }
+
+    function openSubscriptionOrderModal(pkgId, pkgName, nominal) {
+      if (!APP_STATE.user) {
+        showToast('Silakan masuk terlebih dahulu sebelum memesan paket Pro.', true);
+        openAuthModal('login');
+        return;
+      }
+      var formHtml = '<form id="subOrderForm" onsubmit="event.preventDefault(); submitSubscriptionOrder(\'' + escapeJsAttr_(pkgId) + '\', \'' + escapeJsAttr_(pkgName) + '\', \'' + escapeJsAttr_(nominal) + '\');">';
+      formHtml += '<div class="form-group"><label class="form-label">Metode Pembayaran</label>';
+      formHtml += '<select id="subMethod"><option value="Transfer Bank">Transfer Bank</option><option value="QRIS">QRIS</option></select></div>';
+      formHtml += '<div class="form-group"><label class="form-label">Link / Keterangan Bukti Transfer</label>';
+      formHtml += '<input id="subProof" type="text" placeholder="Tempel tautan bukti atau info transfer" required /></div>';
+      formHtml += '<button type="submit" class="btn btn-primary" style="width:100%;">Kirim Konfirmasi Pesanan</button>';
+      formHtml += '</form>';
+      openModal('Konfirmasi Pesanan — ' + pkgName, 'Nominal: Rp ' + Number(nominal).toLocaleString('id-ID'), formHtml, null);
+    }
+
+    function submitSubscriptionOrder(pkgId, pkgName, nominal) {
+      var payload = {
+        user_id: APP_STATE.user.user_id,
+        nama_siswa: APP_STATE.user.nama_lengkap,
+        email: APP_STATE.user.email,
+        package_id: pkgId,
+        nama_paket: pkgName,
+        nominal: nominal,
+        metode_pembayaran: document.getElementById('subMethod').value,
+        bukti_url: document.getElementById('subProof').value
+      };
+      callServer('apiCreateSubscriptionOrder', payload, function(res) {
+        if (!res || !res.ok) {
+          showToast((res && res.message) || 'Gagal mengirim pesanan.', true);
+          return;
+        }
+        closeModal();
+        showToast('Pesanan terkirim (' + res.trx_id + '). Menunggu verifikasi admin.');
+      });
+    }
+
+    function renderAdminPage() {
+      var container = document.getElementById('viewContainer');
+      var adminId = APP_STATE.user ? APP_STATE.user.user_id : '';
+      callServer('apiAdminGetOverview', adminId, function(res) {
+        if (!res || !res.ok) {
+          container.innerHTML = '<div class="glass-card"><div class="muted">' + escapeHtml_((res && res.message) || 'Tidak dapat memuat data admin.') + '</div></div>';
+          return;
+        }
+        APP_STATE.adminOverview = res;
+        var st = res.stats || {};
+        var subs = res.subscriptions || [];
+
+        var html = '<div class="grid-4 mb-3">';
+        html += '<div class="glass-card"><div class="muted">Total Pengguna</div><div class="stat-num">' + (st.totalUsers || 0) + '</div></div>';
+        html += '<div class="glass-card"><div class="muted">Total Materi</div><div class="stat-num">' + (st.totalLessons || 0) + '</div></div>';
+        html += '<div class="glass-card"><div class="muted">Total Bank Soal</div><div class="stat-num">' + (st.totalQuestions || 0) + '</div></div>';
+        html += '<div class="glass-card"><div class="muted">Total Pengerjaan</div><div class="stat-num">' + (st.totalAttempts || 0) + '</div></div>';
+        html += '</div>';
+
+        html += '<div class="grid-2 mb-3">';
+        html += '<div class="glass-card">';
+        html += '<div style="font-weight:700;font-size:1rem;">Smart Exam Builder Otomatis</div>';
+        html += '<form class="mt-3" onsubmit="event.preventDefault(); runSmartExamBuilder();">';
+        html += '<div class="form-group"><label class="form-label">Judul Paket Simulasi</label>';
+        html += '<input id="smartJudul" type="text" value="Simulasi OSN-K Otomatis" required /></div>';
+        html += '<div class="form-group"><label class="form-label">Jumlah Soal</label>';
+        html += '<input id="smartJumlah" type="number" min="4" max="40" value="10" required /></div>';
+        html += '<div class="form-group"><label class="form-label">Durasi (Menit)</label>';
+        html += '<input id="smartDurasi" type="number" min="10" max="180" value="90" required /></div>';
+        html += '<button type="submit" class="btn btn-primary">Rakit Paket Otomatis</button>';
+        html += '</form></div>';
+
+        html += '<div class="glass-card">';
+        html += '<div style="font-weight:700;font-size:1rem;">Tambah Soal Baru</div>';
+        html += '<form class="mt-3" onsubmit="event.preventDefault(); saveAdminNewQuestion();">';
+        html += '<div class="form-group"><label class="form-label">Bidang</label>';
+        html += '<select id="admQBidang"><option value="Bilangan">Bilangan</option><option value="Aljabar">Aljabar</option><option value="Geometri dan Pengukuran">Geometri dan Pengukuran</option><option value="Data dan Ketidakpastian">Data dan Ketidakpastian</option></select></div>';
+        html += '<div class="form-group"><label class="form-label">Pertanyaan (LaTeX didukung)</label>';
+        html += '<textarea id="admQTeks" required></textarea></div>';
+        html += '<div class="form-group"><label class="form-label">Kunci Jawaban (A/B/C/D atau Isian)</label>';
+        html += '<input id="admQKunci" type="text" value="A" required /></div>';
+        html += '<button type="submit" class="btn btn-primary">Simpan Soal</button>';
+        html += '</form></div>';
+        html += '</div>';
+
+        html += '<div class="glass-card">';
+        html += '<div style="font-weight:700;font-size:1rem;">Antrean Verifikasi Langganan Pro</div>';
+        if (subs.length === 0) {
+          html += '<div class="muted mt-2">Belum ada transaksi langganan.</div>';
+        } else {
+          html += '<div class="table-wrap"><table><thead><tr><th>ID</th><th>Siswa</th><th>Paket</th><th>Status</th><th>Aksi</th></tr></thead><tbody>';
+          for (var i = 0; i < subs.length; i++) {
+            var s = subs[i];
+            html += '<tr>';
+            html += '<td>' + escapeHtml_(s.trx_id) + '</td>';
+            html += '<td>' + escapeHtml_(s.nama_siswa) + '</td>';
+            html += '<td>' + escapeHtml_(s.nama_paket) + '</td>';
+            html += '<td>' + escapeHtml_(s.status_verifikasi) + '</td>';
+            html += '<td>';
+            if (s.status_verifikasi === 'PENDING') {
+              html += '<button class="btn btn-sm btn-primary" onclick="verifySub(\'' + escapeJsAttr_(s.trx_id) + '\', \'APPROVED\')">Setujui</button> ';
+              html += '<button class="btn btn-sm" onclick="verifySub(\'' + escapeJsAttr_(s.trx_id) + '\', \'REJECTED\')">Tolak</button>';
+            } else {
+              html += '<span class="muted">Selesai</span>';
+            }
+            html += '</td></tr>';
+          }
+          html += '</tbody></table></div>';
+        }
+        html += '</div>';
+
+        container.innerHTML = html;
+      });
+    }
+
+    function runSmartExamBuilder() {
+      callServer('apiAdminSmartExamBuilder', {
+        admin_user_id: APP_STATE.user.user_id,
+        judul_paket: document.getElementById('smartJudul').value,
+        jumlah_soal: parseInt(document.getElementById('smartJumlah').value, 10) || 10,
+        durasi_menit: parseInt(document.getElementById('smartDurasi').value, 10) || 90,
+        akses_level: 'FREE'
+      }, function(res) {
+        if (!res || !res.ok) {
+          showToast((res && res.message) || 'Gagal merakit paket.', true);
+          return;
+        }
+        showToast('Paket ' + res.set_id + ' berhasil dibuat (' + res.total_terpilih + ' soal).');
+        initBootstrap();
+      });
+    }
+
+    function saveAdminNewQuestion() {
+      callServer('apiAdminSaveQuestion', {
+        admin_user_id: APP_STATE.user.user_id,
+        bidang: document.getElementById('admQBidang').value,
+        pertanyaan_latex: document.getElementById('admQTeks').value,
+        kunci_jawaban: document.getElementById('admQKunci').value,
+        opsi_a: 'Opsi A',
+        opsi_b: 'Opsi B',
+        opsi_c: 'Opsi C',
+        opsi_d: 'Opsi D',
+        status: 'PUBLISHED'
+      }, function(res) {
+        if (!res || !res.ok) {
+          showToast((res && res.message) || 'Gagal menyimpan soal.', true);
+          return;
+        }
+        showToast('Soal ' + res.question_id + ' tersimpan.');
+        renderAdminPage();
+      });
+    }
+
+    function verifySub(trxId, decision) {
+      callServer('apiAdminVerifySubscription', {
+        admin_user_id: APP_STATE.user.user_id,
+        trx_id: trxId,
+        decision: decision
+      }, function(res) {
+        if (!res || !res.ok) {
+          showToast((res && res.message) || 'Gagal memverifikasi.', true);
+          return;
+        }
+        showToast('Status transaksi ' + trxId + ' diperbarui menjadi ' + decision + '.');
+        renderAdminPage();
+      });
+    }
+
+    function escapeHtml_(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function escapeHtmlAttr_(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function escapeJsAttr_(str) {
+      return String(str || '')
+        .replace(/\\/g, '\\\\')
+        .replace(/'/g, "\\'")
+        .replace(/"/g, '&quot;');
+    }
+
+    function initBootstrap() {
+      callServer('apiGetBootstrapData', undefined, function(res) {
+        if (res && res.ok) {
+          APP_STATE.bootstrap = res;
+          if (res.settings && res.settings.app_tagline) {
+            document.getElementById('brandTagline').textContent = res.settings.app_tagline;
+          }
+        }
+        updateHeaderUserUI();
+        renderCurrentPage();
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', function() {
+      initBootstrap();
+    });
+  </script>
+</body>
+</html>
